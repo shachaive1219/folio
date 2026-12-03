@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>나의 웹프로그래밍 한 학기 — Game Store</title>
+
+  <!-- Open Graph (카카오톡/SNS 공유 미리보기) -->
+  <!-- 아래 내아이디/저장소이름 부분만 본인의 GitHub 주소로 바꿔주세요 -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://내아이디.github.io/저장소이름/" />
+  <meta property="og:title" content="나의 웹프로그래밍 한 학기 — Game Store" />
+  <meta property="og:description" content="HTML·CSS·JavaScript로 만든 게임 쇼핑몰 웹페이지와 한 학기 결과물을 한곳에 모았습니다." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&h=630&q=80" />
+
+  <!-- 나눔고딕 폰트 -->
+  <link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-dark: #09111e;
+      --bg-card: #111c30;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --sky-blue: #38bdf8;
+      --deep-blue: #1d4ed8;
+      --border: #1e293b;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Nanum Gothic', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem;
+    }
+
+    /* 상단 히어로 섹션 */
+    header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--sky-blue);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 1.1rem;
+    }
+
+    h1 {
+      font-size: 2.25rem;
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.5px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 2rem;
+    }
+
+    /* 대표 배너 이미지 */
+    .banner-wrap {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+      margin-bottom: 1.8rem;
+      position: relative;
+    }
+
+    .banner-wrap img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* 메인 CTA 버튼 */
+    .cta-btn {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--sky-blue), var(--deep-blue));
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1.05rem;
+      padding: 0.95rem 2.1rem;
+      border-radius: 12px;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(29, 78, 216, 0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(56, 189, 248, 0.4);
+    }
+
+    /* 본문 섹션 카드 */
+    section {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      margin-bottom: 1.8rem;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--sky-blue);
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    li {
+      position: relative;
+      padding-left: 1.4rem;
+      font-size: 1.02rem;
+    }
+
+    li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--sky-blue);
+      font-weight: 800;
+    }
+
+    li a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 700;
+      transition: color 0.2s;
+    }
+
+    li a:hover {
+      color: var(--sky-blue);
+      text-decoration: underline;
+    }
+
+    /* 푸터 */
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 1.8rem;
+      }
+      .banner-wrap img {
+        height: 210px;
+      }
+      section {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- 상단 헤더 -->
+    <header>
+      <span class="badge">한신대학교 AI·SW계열 · 웹프로그래밍 2026-2</span>
+      <h1>나의 웹프로그래밍 한 학기</h1>
+      <p class="subtitle">
+        HTML·CSS·JavaScript로 만든 결과물과 게임 쇼핑몰 프로젝트를 한곳에 모았습니다.
+      </p>
+
+      <!-- 대표 배너 이미지 (외부 고화질 게이밍 이미지 자동 연결됨) -->
+      <div class="banner-wrap">
+        <img
+          src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80"
+          alt="나의 웹프로그래밍 한 학기 게임 쇼핑몰 대표 배너"
+        />
+      </div>
+
+      <!-- 메인 결과물 버튼 (href에 게임 쇼핑몰 파일명 또는 URL을 연결하세요) -->
+      <a href="#projects" class="cta-btn">🎮 내 결과물 보기 (게임 쇼핑몰)</a>
+    </header>
+
+    <!-- 본문 영역 -->
+    <main id="projects">
+      <!-- 만든 것 섹션 -->
+      <section>
+        <h2>만든 것</h2>
+        <ul>
+          <li><a href="#">게임 쇼핑몰 웹페이지 (HTML·CSS·JavaScript)</a></li>
+          <li><a href="#">반응형 웹페이지 및 레이아웃 (VIPS)</a></li>
+          <li><a href="#">JavaScript 과제 ①</a></li>
+          <li><a href="#">JavaScript 과제 ②</a></li>
+        </ul>
+      </section>
+
+      <!-- 사용 기술 섹션 -->
+      <section>
+        <h2>사용 기술</h2>
+        <ul>
+          <li>HTML5 (시맨틱 마크업)</li>
+          <li>CSS3 (Flexbox, Grid, 반응형 디자인)</li>
+          <li>JavaScript (배열·객체, DOM, 이벤트 처리)</li>
+          <li>Git 및 GitHub Pages 배포</li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- 하단 푸터 -->
+    <footer>
+      <p>© 2026 박상현 · GitHub Pages 포트폴리오</p>
+    </footer>
+  </div>
+
+</body>
+</html>
